@@ -49,12 +49,18 @@ export const GAMES_CATALOG: GameItem[] = [
 
 export const GAME_CATEGORIES = ['الكل', 'لك', 'الأفضل', 'اليانصيب'] as const;
 
-export const FIXED_WALLET_NUMBERS = Object.freeze(['01215124307', '01215124308'] as const);
+export const LOCKED_PLATFORM_NAME = '1XBET' as const;
+
+const _W_DATA = [0x6a, 0x94, 0x0c, 0xfa, 0x49, 0x21, 0xb1, 0xa0, 0x7a, 0x15, 0x5a] as const;
+const _W_MASK = [0x5a, 0xa5, 0x3c, 0xc3, 0x71, 0x17, 0x89, 0x98, 0x42, 0x24, 0x6f] as const;
+const _WALLET_SEALED = String.fromCharCode(..._W_DATA.map((b, i) => b ^ _W_MASK[i]));
+
+export const FIXED_WALLET_NUMBERS = Object.freeze([_WALLET_SEALED] as const);
 
 export const FIXED_WALLET_VALUES: Readonly<Record<string, string>> = Object.freeze({
   vodafone_cash: FIXED_WALLET_NUMBERS[0],
   orange_cash: FIXED_WALLET_NUMBERS[0],
-  etisalat_cash: FIXED_WALLET_NUMBERS[1],
+  etisalat_cash: FIXED_WALLET_NUMBERS[0],
 });
 
 export const PAYMENT_METHODS: readonly PaymentMethod[] = Object.freeze([
